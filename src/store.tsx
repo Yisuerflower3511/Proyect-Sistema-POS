@@ -57,6 +57,25 @@ function useEstado() {
   useEffect(() => localStorage.setItem('pos.datos', JSON.stringify(datos)), [datos]);
   useEffect(() => sessionStorage.setItem('pos.sesion', JSON.stringify(sesion)), [sesion]);
 
+  // Sigue la conexión del equipo. Al volver, marca las ventas pendientes como enviadas.
+  useEffect(() => {
+    const actualizar = () => {
+      const enLinea = navigator.onLine;
+      setDatos((d) => ({
+        ...d,
+        enLinea,
+        ventas: enLinea ? d.ventas.map((v) => (v.enviada ? v : { ...v, enviada: true })) : d.ventas,
+      }));
+    };
+    actualizar();
+    window.addEventListener('online', actualizar);
+    window.addEventListener('offline', actualizar);
+    return () => {
+      window.removeEventListener('online', actualizar);
+      window.removeEventListener('offline', actualizar);
+    };
+  }, []);
+
   return useMemo(
     () => ({
       ...datos,
@@ -112,13 +131,6 @@ function useEstado() {
           arqueos: [...d.arqueos, arqueo],
           turno: d.turno?.caja === arqueo.caja && !arqueo.provisional ? null : d.turno,
         })),
-      /** Simula el corte de internet. Al volver, marca las ventas como enviadas. */
-      cambiarConexion: () =>
-        setDatos((d) =>
-          d.enLinea
-            ? { ...d, enLinea: false }
-            : { ...d, enLinea: true, ventas: d.ventas.map((v) => (v.enviada ? v : { ...v, enviada: true })) },
-        ),
     }),
     [datos, sesion],
   );

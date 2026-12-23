@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:5173.
+Abre http://localhost:3000.
 
 | Cuenta | Usuario | Clave |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Otros comandos: `npm test` ejecuta las pruebas de los cálculos y `npm run build
 - Venta por código o nombre, promociones, boleta o factura, IVA y redondeo en efectivo.
 - Devolución total o parcial, con autorización del administrador.
 - Resumen, estadísticas y arqueo por billetes y monedas.
-- Simulación de corte de internet, tocando **En línea**.
+- Detección automática de cortes de internet: el indicador **En línea** cambia solo al perder o recuperar la conexión.
 
 Productos para probar: `7801001` a `7801005`. Un lector USB que envíe Enter después del código funciona en el buscador.
 

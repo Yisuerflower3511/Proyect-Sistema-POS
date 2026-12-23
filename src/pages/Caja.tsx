@@ -167,9 +167,9 @@ export default function Caja() {
       </main>
 
       <footer className="pie">
-        <button className={pos.enLinea ? 'red' : 'red cortada'} title="Simular corte de internet" onClick={pos.cambiarConexion}>
+        <span role="status" className={pos.enLinea ? 'red' : 'red cortada'}>
           {pos.enLinea ? 'En línea' : `Sin internet: ${pos.porEnviar} por enviar`}
-        </button>
+        </span>
         <span>Cajero: {pos.cajero!.nombre}</span>
         <span>Folios disponibles: {numero(pos.foliosDisponibles)}</span>
         <button className="enlace a-la-derecha" onClick={() => pos.salir('cajero')}>Cerrar sesión</button>
